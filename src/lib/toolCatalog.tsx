@@ -112,4 +112,27 @@ export const TOOL_CATALOG: ToolDefinition[] = [
       </svg>
     ),
   },
+  {
+    href: "/tools/payoff-tracker",
+    title: "Debt Payoff Tracker",
+    description: "Click a tile for every 1% you pay off and watch your progress bar fill in.",
+    color: "bg-purple-50 text-purple-600",
+    badge: "New",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="w-6 h-6"
+      >
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
 ];

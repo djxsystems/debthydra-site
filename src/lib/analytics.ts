@@ -1,6 +1,6 @@
 import { track } from "@vercel/analytics";
 
-type CalculatorName = "snowball" | "avalanche" | "auto_loan" | "emergency_fund";
+type CalculatorName = "snowball" | "avalanche" | "auto_loan" | "emergency_fund" | "payoff_tracker";
 
 function bucketCurrency(value: number) {
   if (value <= 0) return "0";
