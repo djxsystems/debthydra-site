@@ -60,6 +60,8 @@ export interface EmergencyFundRow {
 export interface GuideMetadata {
   slug: string;
   title: string;
+  /** Shorter title for search results; the page heading still uses `title`. */
+  seoTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt: string;

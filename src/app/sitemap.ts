@@ -5,46 +5,45 @@ const BASE = "https://debthydra.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const guides = getAllGuides();
-  const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: BASE, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/tools`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: BASE, changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE}/tools`, changeFrequency: "monthly", priority: 0.9 },
     {
       url: `${BASE}/tools/debt-snowball-calculator`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${BASE}/tools/debt-avalanche-calculator`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${BASE}/tools/auto-loan-calculator`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/tools/emergency-fund-calculator`,
-      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${BASE}/tools/compare`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/tools/payoff-tracker`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    { url: `${BASE}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${BASE}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${BASE}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${BASE}/disclaimer`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/guides`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/about`, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${BASE}/contact`, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${BASE}/disclaimer`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/privacy`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const guidePages: MetadataRoute.Sitemap = guides.map((guide) => ({

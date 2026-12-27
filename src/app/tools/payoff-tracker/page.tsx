@@ -7,9 +7,9 @@ import JsonLd from "@/components/JsonLd";
 import { calculatorSchema } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  title: "Debt Payoff Tracker - Visual 1% Progress Tracker | DebtHydra",
+  title: "Free Debt Payoff Tracker - Visual 100-Square Chart | DebtHydra",
   description:
-    "Track your debt payoff visually, 1% at a time. Click a tile every time you pay off another percent and watch your progress bar fill in. Saves privately in your browser.",
+    "Free visual debt payoff tracker. Fill in one of 100 squares for every 1% you pay off and watch your progress grow. No signup, saved privately in your browser.",
   alternates: { canonical: "/tools/payoff-tracker" },
 };
 

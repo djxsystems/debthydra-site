@@ -31,7 +31,7 @@ export function buildMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
-      images: [{ url: `${SITE_URL}/og-default.png`, width: 1200, height: 630 }],
+      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",

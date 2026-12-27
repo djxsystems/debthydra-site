@@ -1,8 +1,9 @@
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllGuides, getGuideBySlug, getRelatedGuides } from "@/lib/guides";
 import { articleSchema } from "@/lib/jsonld";
+import { buildMetadata } from "@/lib/metadata";
 
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -18,11 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const { metadata } = getGuideBySlug(slug);
-    return {
-      title: `${metadata.title} | DebtHydra`,
+    return buildMetadata({
+      title: metadata.seoTitle ?? metadata.title,
       description: metadata.description,
-      alternates: { canonical: `/guides/${slug}` },
-    };
+      path: `/guides/${slug}`,
+    });
   } catch {
     return {};
   }
@@ -36,20 +37,14 @@ export default async function GuidePage({ params }: Props) {
 
     return (
       <div className="max-w-3xl mx-auto px-4 py-12">
-        <Script
-          id={`article-schema-${metadata.slug}`}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              articleSchema({
-                title: metadata.title,
-                description: metadata.description,
-                url: `/guides/${metadata.slug}`,
-                publishedAt: metadata.publishedAt,
-                updatedAt: metadata.updatedAt,
-              })
-            ),
-          }}
+        <JsonLd
+          data={articleSchema({
+            title: metadata.title,
+            description: metadata.description,
+            url: `/guides/${metadata.slug}`,
+            publishedAt: metadata.publishedAt,
+            updatedAt: metadata.updatedAt,
+          })}
         />
 
         <p className="text-sm text-teal-600 font-medium mb-4">

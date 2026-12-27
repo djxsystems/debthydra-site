@@ -16,6 +16,7 @@ function buildGuideMetadata(file: string, content: string, data: Record<string, 
   return {
     slug,
     title: typeof data.title === "string" ? data.title : slug,
+    seoTitle: typeof data.seoTitle === "string" ? data.seoTitle : undefined,
     description: typeof data.description === "string" ? data.description : "",
     publishedAt,
     updatedAt,

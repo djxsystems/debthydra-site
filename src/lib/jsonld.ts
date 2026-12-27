@@ -8,11 +8,6 @@ export function websiteSchema() {
     url: SITE_URL,
     description:
       "Free debt payoff calculators and plain-language guides to help you understand and eliminate debt.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/guides?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
